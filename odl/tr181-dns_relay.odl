@@ -24,8 +24,8 @@
              * Interfaces over which the DNS queries are received.
              * @version 1.0
              */
-            %persistent object '${prefix_}Config'[] {
-                counted with '${prefix_}ConfigNumberOfEntries';
+            %persistent object '${global_vendor_prefix_}Config'[] {
+                counted with '${global_vendor_prefix_}ConfigNumberOfEntries';
                 on action destroy call config_on_destroy;
 
                 /**
@@ -215,10 +215,10 @@
                ';
 
     on event "dm:instance-added" call config_added
-        filter 'path matches "DNS\.Relay\.${prefix_}Config\.$"';
+        filter 'path matches "DNS\.Relay\.${global_vendor_prefix_}Config\.$"';
 
     on event "dm:object-changed" call config_changed
-        filter 'path matches "DNS\.Relay\.${prefix_}Config\.[0-9]+\.$" && (
+        filter 'path matches "DNS\.Relay\.${global_vendor_prefix_}Config\.[0-9]+\.$" && (
                    contains("parameters.Interface") ||
                    contains("parameters.CacheSize") ||
                    contains("parameters.CacheMaxTTL") ||
@@ -227,7 +227,7 @@
                )';
 
     on event "dm:object-changed" call dnsmode_changed
-        filter 'path matches "DNS\.Relay\.${prefix_}Config\.[0-9]+\.$" && (
+        filter 'path matches "DNS\.Relay\.${global_vendor_prefix_}Config\.[0-9]+\.$" && (
                    contains("parameters.DNSMode") ||
                    contains("parameters.IPv6DNSMode")
                )';
