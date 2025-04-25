@@ -26,7 +26,8 @@
              * @version 1.0
              */
             %persistent %unique string Name {
-                on action validate call check_maximum_length 256;
+                on action validate call is_valid_hostname;
+                on action validate call check_maximum_length 255;
             }
 
             /**
@@ -81,6 +82,7 @@
                  * @version 1.0
                  */
                 %persistent string Interface {
+                    on action write call set_object_ref_simple;
                     on action validate call check_maximum_length 256;
                 }
                 /**
