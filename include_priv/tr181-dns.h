@@ -79,8 +79,10 @@ extern "C" {
 #define STRING_EMPTY(X) ((X == NULL) || (*X == '\0'))
 
 #define FREE(X) do { \
-        free(X); \
-        X = NULL; \
+        if(X != NULL) { \
+            free(X); \
+            X = NULL; \
+        } \
 } while(0);
 
 #define CLOSE_QUERY(X) do { \
@@ -106,6 +108,12 @@ typedef enum {
     DNS_3GPP_NAS,
 } dns_type_t;
 
+typedef enum {
+    IP_ERROR,
+    IPv4,
+    IPv6
+} ipversion_t;
+
 int _tr181_dns_main(int reason, amxd_dm_t* dm, amxo_parser_t* parser);
 amxd_dm_t* get_dm(void);
 amxc_var_t* get_config(void);
@@ -129,7 +137,7 @@ bool enable_changed(bool is_enabled);
 int set_server(amxc_var_t* args, amxc_var_t* ret, bool use_failover);
 int add_server(amxc_var_t* args, amxc_var_t* ret, bool use_failover);
 int remove_server(amxc_var_t* args, amxc_var_t* ret, bool use_failover);
-int add_host(amxc_var_t* args, amxc_var_t* ret);
+int set_host(amxc_var_t* args, amxc_var_t* ret);
 int remove_host(amxc_var_t* args, amxc_var_t* ret);
 int remove_host_address(amxc_var_t* args, amxc_var_t* ret);
 int set_options(const char* soname, const char* module, amxc_var_t* options);
@@ -147,6 +155,7 @@ void close_firewall(const char* alias);
 const char* object_da_string(amxd_object_t* obj, const char* name);
 void set_status(amxd_object_t* obj, status_t status);
 void hosts_start(void);
+void zones_start(void);
 bool private_server_info(amxc_var_t* args);
 bool unset_param_persistency(amxd_param_t* param);
 bool unset_object_persistency(amxd_object_t* obj);

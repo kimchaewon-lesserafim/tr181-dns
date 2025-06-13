@@ -92,7 +92,6 @@ int unit_tests_set_interface(const char* function_name, amxc_var_t* args, amxc_v
 int unit_tests_remove_interface(const char* function_name, amxc_var_t* args, amxc_var_t* ret);
 int unit_tests_add_host(const char* function_name, amxc_var_t* args, amxc_var_t* ret);
 int unit_tests_remove_host(const char* function_name, amxc_var_t* args, amxc_var_t* ret);
-int unit_tests_remove_host_address(const char* function_name, amxc_var_t* args, amxc_var_t* ret);
 int unit_tests_enable_changed(const char* function_name, amxc_var_t* args, amxc_var_t* ret);
 int unit_tests_rebind_changed(const char* function_name, amxc_var_t* args, amxc_var_t* ret);
 
@@ -102,9 +101,9 @@ amxc_var_t* new_add_server(const char* name, const char* interface, const char* 
 amxc_var_t* new_remove_server(const char* name, const char* zonename);
 amxc_var_t* new_set_interface(const char* interface);
 amxc_var_t* new_remove_interface(const char* interface);
-amxc_var_t* new_add_host(const char* name, const char* interface, const char* ipv4_addresses, const char* ipv6_addresses);
+amxc_var_t* new_add_host(const char* name, const char* domain, const char* interface, const char* ipv4_addresses, const char* ipv6_addresses);
 amxc_var_t* new_remove_host(const char* name, const char* interface);
-amxc_var_t* new_remove_host_address(const char* name, const char* interface, const char* ipv4_addresses, const char* ipv6_addresses);
+amxc_var_t* new_remove_host_address(const char* name, const char* domain, const char* interface, const char* ipv4_addresses, const char* ipv6_addresses);
 
 int __wrap_getaddrinfo(const char* node,
                        const char* service,
@@ -183,15 +182,15 @@ static inline void expect_check_remove_server_fwzone(const char* name, const cha
 }
 
 static inline void expect_check_add_host(const char* name, const char* interface, const char* ipv4_addresses, const char* ipv6_addresses) {
-    expect_check(unit_tests_add_host, args, var_equal_check, new_add_host(name, interface, ipv4_addresses, ipv6_addresses));
+    expect_check(unit_tests_add_host, args, var_equal_check, new_add_host(name, NULL, interface, ipv4_addresses, ipv6_addresses));
+}
+
+static inline void expect_check_add_host_local_domain(const char* name, const char* domain, const char* interface, const char* ipv4_addresses, const char* ipv6_addresses) {
+    expect_check(unit_tests_add_host, args, var_equal_check, new_add_host(name, domain, interface, ipv4_addresses, ipv6_addresses));
 }
 
 static inline void expect_check_remove_host(const char* name, const char* interface) {
     expect_check(unit_tests_remove_host, args, var_equal_check, new_remove_host(name, interface));
-}
-
-static inline void expect_check_remove_host_address(const char* name, const char* interface, const char* ipv4_addresses, const char* ipv6_addresses) {
-    expect_check(unit_tests_remove_host_address, args, var_equal_check, new_remove_host_address(name, interface, ipv4_addresses, ipv6_addresses));
 }
 
 #endif // __COMMON_MOCK_H__
